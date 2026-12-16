@@ -8,3 +8,7 @@ BEGIN;
 ALTER TABLE tk_item ADD COLUMN IF NOT EXISTS stock integer CHECK(stock>=0), ADD COLUMN IF NOT EXISTS sku text, ADD COLUMN IF NOT EXISTS gallery text;
 CREATE UNIQUE INDEX IF NOT EXISTS tk_sku6 ON tk_item(shop,lower(sku)) WHERE sku IS NOT NULL;
 COMMIT;
+BEGIN;
+ALTER TABLE tk_orders ADD COLUMN IF NOT EXISTS destination text, ADD COLUMN IF NOT EXISTS reserved boolean DEFAULT false;
+CREATE INDEX IF NOT EXISTS tk_tracking7 ON tk_orders(secret);
+COMMIT;
