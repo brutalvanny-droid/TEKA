@@ -1,0 +1,4 @@
+BEGIN;
+ALTER TABLE tk_item ADD COLUMN IF NOT EXISTS stock integer CHECK(stock>=0), ADD COLUMN IF NOT EXISTS sku text, ADD COLUMN IF NOT EXISTS gallery text;
+CREATE UNIQUE INDEX IF NOT EXISTS tk_sku6 ON tk_item(shop,lower(sku)) WHERE sku IS NOT NULL;
+COMMIT;

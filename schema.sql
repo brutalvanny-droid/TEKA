@@ -4,3 +4,7 @@ CREATE TABLE IF NOT EXISTS tk_item(id text primary key,shop text references tk_s
 CREATE TABLE IF NOT EXISTS tk_orders(id text primary key,item text references tk_item,buyer text,phone text,qty int,amount bigint,currency text,stage int default 0,secret text);
 INSERT INTO tk_shop VALUES('grace',null,'Grâce Fashion','Lubumbashi · Collection de démonstration','','#075940') ON CONFLICT DO NOTHING;
 INSERT INTO tk_item(id,shop,title,price,currency,kind,descr,media) VALUES ('sac','grace','Sac signature',12,'USD','Physique','Modèle de démonstration · aucune livraison réelle','sac.mp4'),('mode','grace','Look urbain',24,'USD','Physique','Collection de démonstration','0.jpg'),('style','grace','Guide du style',4500,'CDF','Digital','Exemple de guide numérique','2.jpg') ON CONFLICT DO NOTHING;
+BEGIN;
+ALTER TABLE tk_item ADD COLUMN IF NOT EXISTS stock integer CHECK(stock>=0), ADD COLUMN IF NOT EXISTS sku text, ADD COLUMN IF NOT EXISTS gallery text;
+CREATE UNIQUE INDEX IF NOT EXISTS tk_sku6 ON tk_item(shop,lower(sku)) WHERE sku IS NOT NULL;
+COMMIT;
