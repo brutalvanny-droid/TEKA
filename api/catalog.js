@@ -6,9 +6,7 @@ export default async function handler(req, res) {
   let stage = 'CONFIG_ABSENTE';
 
   try {
-    const url =
-      process.env.DATABASE_URL?.trim() ||
-      process.env.POSTGRES_URL?.trim();
+    const url = process.env.TEKA_DATABASE_URL?.trim();
 
     if (!url) {
       throw new Error();
