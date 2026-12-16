@@ -1,0 +1,1 @@
+{"name":"teka","type":"module","private":true,"dependencies":{"@neondatabase/auth":"^0.7.0-beta","@neondatabase/serverless":"^1.2.2","esbuild":"^0.28.2","jose":"^6.3.1"}}

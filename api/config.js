@@ -1,0 +1,1 @@
+export default function config(req,res){const url=process.env.TEKA_AUTH_URL?.trim().replace(/\/$/,'');if(!/^https:\/\/[a-z0-9.-]+\.neon\.tech\/[\w-]+\/auth$/.test(url))return res.status(503).json({error:'Authentification non configurée'});return res.json({url})}
